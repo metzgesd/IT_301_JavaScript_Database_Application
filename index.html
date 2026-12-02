@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Planner</title>
+</head>
+<body>
+    <header>
+        <h1>Date Planner</h1>
+    </header>
+
+    <main>
+        <h2>Enter a Date Idea Below!</h2>
+        <form>
+            <label for="title">Idea Name:</label>
+            <input id="title" required="yes" placeholder="Enter Idea Name Here">
+            <br><br>
+            <label for="location">Idea Location:</label>
+            <input id="location" required="yes" placeholder="Enter Idea Location Here">
+            <br><br>
+            <label for="description">Description: </label>
+            <input id="description" required="no" placeholder="Enter a Description (Optional)">
+            <br><br>
+            <label for="cost">Cost:</label>
+            <select id="cost" required="yes">
+                <option value="1">💲</option>
+                <option value="2">💲💲</option>
+                <option value="3">💲💲💲</option>
+                <option value="4">💲💲💲💲</option>
+            </select>
+            <label for="spoons">Spoons:</label>
+            <select id="spoons" required="yes">
+                <option value="1">🥄</option>
+                <option value="2">🥄🥄</option>
+                <option value="3">🥄🥄🥄</option>
+                <option value="4">🥄🥄🥄🥄</option>
+            </select>
+            <label for="distance">Distance: </label>
+            <input id="distance" required="yes" placeholder="Enter Distance to Location">
+            <br><br>
+            <button id="submit">Submit!</button>
+            <p id="result*"></p>
+
+        </form>
+    </main>
+
+    <footer>
+
+    </footer>
+</body>
+</html>
