@@ -34,10 +34,13 @@
                 <option value="1">🥄</option>
                 <option value="2">🥄🥄</option>
                 <option value="3">🥄🥄🥄</option>
-                <option value="4">🥄🥄🥄🥄</option>
             </select>
-            <label for="distance">Distance: </label>
-            <input id="distance" required="yes" placeholder="Enter Distance to Location">
+            <label for="distance">Trip Distance: </label>
+            <select id="distance" required="yes">
+                <option value="1">Local</option>
+                <option value="2">Day</option>
+                <option value="3">Overnight</option>
+            </select>
             <br><br>
             <button id="submit">Submit!</button>
             <p id="result*"></p>
