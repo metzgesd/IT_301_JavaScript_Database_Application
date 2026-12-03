@@ -1,14 +1,29 @@
-#add{
-    display: inline-block;
+#plusContainer {
+    position: absolute;
+    right: 30px;
+    top: 18px;
+    width: 60px;
+    height: 60px;
+    background: #527829;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#add {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+
     text-decoration: none;
     font-size: 50px;
-    justify-self: flex-end;
-    position:absolute;
-    right: 20px;
-    background: green;
-    border-radius: 50%;
-    min-width: 60px;
-    text-align: center;
-    color:white;
-    font-weight: 700;
+    color: white;
+    padding: 0;
+    margin: 0;
+    margin-bottom: 13px;
 }

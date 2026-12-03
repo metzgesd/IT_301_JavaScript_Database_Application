@@ -7,56 +7,68 @@
     <title>Date Planner</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/newIdea.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Lexend:wght@100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@300..700&family=Lexend:wght@100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
     <header>
-        <h1>Enter a Date Idea Below!</h1>
+
         <div id="bckContainer">
-            <a id="back" href="index.html">&larr;</a>
+            <a id="back" href="index.html">&lt;</a>
         </div>
+        <h1>Enter a Date Idea Below!</h1>
     </header>
 
     <main>
-        <form>
-            <label for="title">Idea Name:</label>
-            <input id="title" required="yes" placeholder="Enter Idea Name Here">
-            <br><br>
-            <label for="location">Idea Location:</label>
-            <input id="location" required="yes" placeholder="Enter Idea Location Here">
-            <br><br>
-            <label for="description">Description: </label>
-            <input id="description" required="no" placeholder="Enter a Description (Optional)">
-            <br><br>
-            <label for="cost">Cost:</label>
-            <select id="cost" required="yes">
-                <option value="1">💲</option>
-                <option value="2">💲💲</option>
-                <option value="3">💲💲💲</option>
-                <option value="4">💲💲💲💲</option>
-            </select>
-            <label for="spoons">Spoons:</label>
-            <select id="spoons" required="yes">
-                <option value="1">🥄</option>
-                <option value="2">🥄🥄</option>
-                <option value="3">🥄🥄🥄</option>
-            </select>
-            <label for="distance">Trip Distance: </label>
-            <select id="distance" required="yes">
-                <option value="1">Local</option>
-                <option value="2">Day</option>
-                <option value="3">Overnight</option>
-            </select>
-            <br><br>
-            <button id="submit">Submit!</button>
-            <p id="result"></p>
+        <form id="idea">
+            <div class="child">
+                <label for="title">Idea Name:</label><br>
+                <input id="title" required="yes" placeholder="Enter Idea Name Here">
+            </div>
+            <div class="child">
+                <label for="location">Idea Location:</label><br>
+                <input id="location" required="yes" placeholder="Enter Idea Location Here">
+            </div>
+            <div class="child">
+                <label for="description">Description: </label>
+                <br>
+                <input id="description" required="no" placeholder="Enter a Description (Optional)">
+            </div>
 
+            <div class="multi">
+                <label for="cost">Cost:</label>
+                <select id="cost" required="yes">
+                    <option value="1">💲</option>
+                    <option value="2">💲💲</option>
+                    <option value="3">💲💲💲</option>
+                    <option value="4">💲💲💲💲</option>
+                </select>
+            </div>
+            <div class="multi">
+                <label for="spoons">Spoons:</label>
+                <select id="spoons" required="yes">
+                    <option value="1">🥄</option>
+                    <option value="2">🥄🥄</option>
+                    <option value="3">🥄🥄🥄</option>
+                </select>
+            </div>
+            <div class="multi">
+                <label for="distance">Distance: </label>
+                <select id="distance" required="yes">
+                    <option value="1">Local</option>
+                    <option value="2">Day</option>
+                    <option value="3">Overnight</option>
+                </select>
+            </div>
+
+            <button id="submit">Submit!</button>
         </form>
+        <p id="result"></p>
     </main>
 
     <footer>

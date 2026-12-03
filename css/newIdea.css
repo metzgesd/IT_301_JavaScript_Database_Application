@@ -1,30 +1,69 @@
-#bckContainer{
+#bckContainer {
     display: flex;
-    position: absolute;
-    right:20px;
-    top: 10px;
-    background-color: #C16E70;
+    margin-top: 18px;
+    margin-left: 20px;
+    background-color: #527829;
     border-radius: 50%;
     justify-content: center;
     align-items: center;
-    min-width: 60px;
-    height:60px;
+    width: 60px;
+    height: 60px;
 }
 
-#back{
+#back {
     display: inline-block;
     text-decoration: none;
     font-size: 50px;
     text-align: center;
-    font-weight: 100;
-    color:#f2F3D9;
-    padding-bottom: 5px;
+    font-weight: 10000;
+    color: #f2F3D9;
+    padding-bottom: 9px;
 }
 
-#submit{
+#description {
+    padding-bottom: 60px;
+}
+
+.child input {
+    width: 60%;
+    margin-top: 10px;
+    margin-bottom: 15px;
+
+}
+
+#submit {
     background: #030027;
     color: #f2F3D9;
     border-radius: 20%;
     padding: 10px;
     border-color: #030027;
+    width: 90px;
+    border-style: solid;
+}
+
+#idea {
+    margin-top: 30px;
+    margin-left: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 300px;
+    width: 60%
+}
+
+.multi {
+    margin-bottom: 15px;
+}
+
+
+
+input,
+select {
+    border-radius: 7%;
+    border: solid 2px #e68d77;
+    background: #f7e8a3;
+}
+
+select {
+    margin-left: 5px;
 }
