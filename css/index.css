@@ -1,0 +1,14 @@
+#add{
+    display: inline-block;
+    text-decoration: none;
+    font-size: 50px;
+    justify-self: flex-end;
+    position:absolute;
+    right: 20px;
+    background: green;
+    border-radius: 50%;
+    min-width: 60px;
+    text-align: center;
+    color:white;
+    font-weight: 700;
+}

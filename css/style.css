@@ -1,0 +1,16 @@
+body {
+    background: #F2F3D9;
+    min-width: 100%;
+    color: #030027;
+    font-family: "Raleway", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-weight: 550;
+}
+
+header {
+    color: #C16E70;
+    min-width: 100%;
+    display: flex;
+    position: sticky;
+}
