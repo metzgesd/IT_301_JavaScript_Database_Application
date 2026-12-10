@@ -38,7 +38,27 @@
     <footer>
 
     </footer>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyB3kD_3OM0CS0r2Dkkd2FjaTK2ncLNamsA",
+            authDomain: "javascriptproject-a9d64.firebaseapp.com",
+            projectId: "javascriptproject-a9d64",
+            storageBucket: "javascriptproject-a9d64.firebasestorage.app",
+            messagingSenderId: "87286383921",
+            appId: "1:87286383921:web:443534c5ea5bbeddd45c10"
+        };
 
+        firebase.initializeApp(firebaseConfig);
+
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+
+        auth
+    </script>
 </body>
 
 </html>

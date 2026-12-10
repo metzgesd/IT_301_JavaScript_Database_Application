@@ -75,15 +75,30 @@
 
     </footer>
     <script>
-        const submit = document.getElementById('submit');
-        const back = document.getElementById('bckContainer');
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyB3kD_3OM0CS0r2Dkkd2FjaTK2ncLNamsA",
+            authDomain: "javascriptproject-a9d64.firebaseapp.com",
+            projectId: "javascriptproject-a9d64",
+            storageBucket: "javascriptproject-a9d64.firebasestorage.app",
+            messagingSenderId: "87286383921",
+            appId: "1:87286383921:web:443534c5ea5bbeddd45c10"
+        };
 
-        submit.addEventListener('click', async function(event){
+        // Connect to Firebase
+        firebase.initializeApp(firebaseConfig);
 
-        });
+        // Connect to Firestore
+        const db = firebase.firestore();
+
+        const auth = firebase.auth();
+
+        
 
     </script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 </body>
-
 
 </html>
