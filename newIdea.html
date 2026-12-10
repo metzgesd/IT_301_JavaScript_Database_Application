@@ -31,13 +31,13 @@
                 <input id="title" required="yes" placeholder="Enter Idea Name Here">
             </div>
             <div class="child">
-                <label for="location">Idea Location:</label><br>
-                <input id="location" required="yes" placeholder="Enter Idea Location Here">
+                <label for="address">Idea Location:</label><br>
+                <input id="address" required="yes" placeholder="Enter Idea Location Here">
             </div>
             <div class="child">
                 <label for="description">Description: </label>
                 <br>
-                <input id="description" required="no" placeholder="Enter a Description (Optional)">
+                <input id="description" placeholder="Enter a Description (Optional)">
             </div>
 
             <div class="multi">
@@ -66,7 +66,7 @@
                 </select>
             </div>
 
-            <button id="submit">Submit!</button>
+            <button type="button" id="submit">Submit!</button>
         </form>
         <p id="result"></p>
     </main>
@@ -74,6 +74,9 @@
     <footer>
 
     </footer>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
     <script>
         // Firebase configuration
         const firebaseConfig = {
@@ -90,15 +93,48 @@
 
         // Connect to Firestore
         const db = firebase.firestore();
-
         const auth = firebase.auth();
 
-        
+        const title = document.getElementById('title');
+        const address = document.getElementById('address');
+        const description = document.getElementById('description');
+        const cost = document.getElementById('cost');
+        const spoons = document.getElementById('spoons');
+        const distance = document.getElementById('distance');
+
+        const submit = document.getElementById('submit');
+
+        submit.addEventListener('click', async function (event) {
+            try {
+                if (description.value.length > 0) {
+                    const docRef = await db.collection('dates').add({
+                        title: title.value,
+                        address: address.value,
+                        description: description.value,
+                        cost: cost.value,
+                        spoons: spoons.value,
+                        distance: distance.value
+                    });
+                }
+                else {
+                    const docRef = await db.collection('dates').add({
+                        title: title.value,
+                        address: address.value,
+                        cost: cost.value,
+                        spoons: spoons.value,
+                        distance: distance.value
+                    });
+                }
+            } catch (error) {
+                console.log(description.length)
+                console.error("Firebase error:", error);
+                alert("Could not save your data.")
+            }
+        });
+
 
     </script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+
 </body>
 
 </html>

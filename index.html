@@ -39,8 +39,8 @@
 
     </footer>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyB3kD_3OM0CS0r2Dkkd2FjaTK2ncLNamsA",
@@ -56,8 +56,29 @@
         const auth = firebase.auth();
         const db = firebase.firestore();
 
+        const plusContainer = document.getElementById('plusContainer');
+        plusContainer.style.display = "none";
 
-        auth
+        auth.onAuthStateChanged(async function (user) {
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+            const userDoc = await db.collection("users").doc(user.uid).get();
+
+            if (!userDoc.exists) {
+                await auth.signOut();
+                window.location.href = "login.html";
+                return;
+            }
+
+            const role = userDoc.data().role;
+
+            if (role === "editor") {
+                plusContainer.style.display = "flex";
+            }
+        })
+
     </script>
 </body>
 
