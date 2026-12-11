@@ -24,21 +24,306 @@
     </header>
 
     <main>
-        <h2>Looks like there's nothing here... Planning will be coming in soon!</h2>
+        <h2>Completed:</h2>
+        <div id="completed" class="mango">
+
+        </div>
+        <br><br>
         <h2>Wishlist:</h2>
-        <div id="wishlist">
+        <div id="wishlist" class="mango">
 
         </div>
         <br><br>
         <h2>All Ideas:</h2>
-        <div id="all">
+        <div id="all" class="mango">
 
         </div>
     </main>
     <footer>
 
     </footer>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyB3kD_3OM0CS0r2Dkkd2FjaTK2ncLNamsA",
+            authDomain: "javascriptproject-a9d64.firebaseapp.com",
+            projectId: "javascriptproject-a9d64",
+            storageBucket: "javascriptproject-a9d64.firebasestorage.app",
+            messagingSenderId: "87286383921",
+            appId: "1:87286383921:web:443534c5ea5bbeddd45c10"
+        };
 
+        firebase.initializeApp(firebaseConfig);
+
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        const plusContainer = document.getElementById('plusContainer');
+        plusContainer.style.display = "none";
+        let canEdit = false;
+        const all = document.getElementById('all');
+        const wl = document.getElementById('wishlist');
+        const done = document.getElementById('completed')
+
+
+
+        const loadDates = function (event) {
+
+            const cards = new Map();
+
+            return db.collection('dates').onSnapshot(snapshot => {
+
+                snapshot.docChanges().forEach(change => {
+
+                    const doc = change.doc;
+                    const data = doc.data();
+
+                    // REMOVE DELETED IDEAS
+                    if (change.type === "removed") {
+
+                        const oldCard = cards.get(doc.id);
+
+                        if (oldCard) {
+                            oldCard.remove();
+                            cards.delete(doc.id);
+                        }
+
+                        return;
+                    }
+
+                    // CREATE IDEA CARD
+                    const newContainer = document.createElement('div');
+                    const title = document.createElement('h2');
+                    const address = document.createElement('h3');
+                    const description = document.createElement('p');
+                    const facets = document.createElement('ul');
+                    const cost = document.createElement('li');
+                    const spoons = document.createElement('li');
+                    const distance = document.createElement('li');
+                    const wishlist = document.createElement('button');
+                    const complete = document.createElement('button');
+                    const editBtn = document.createElement('button');
+                    const delBtn = document.createElement('button');
+
+                    if (!canEdit) {
+                        wishlist.style.display = "none";
+                        complete.style.display = "none";
+                        editBtn.style.display = "none";
+                        delBtn.style.display = "none";
+                    };
+
+                    newContainer.dataset.id = doc.id;
+
+                    // POPULATE CARD
+                    description.style.display = "none";
+
+                    title.textContent = data.title || "";
+                    address.textContent = data.address || "";
+
+                    if (data.description != undefined) {
+                        description.textContent = data.description;
+                        description.style.display = "";
+                    }
+
+                    for (let i = 1; i < 5; i++) {
+                        if (data.cost == i) {
+                            cost.textContent = '💲'.repeat(i);
+                        }
+                    }
+
+                    for (let i = 1; i < 4; i++) {
+                        if (data.spoons == i) {
+                            spoons.textContent = '🥄'.repeat(i);
+                        }
+                    }
+
+                    const array = ["Local", "Day", "Overnight"];
+
+                    for (let i = 1; i < 4; i++) {
+                        if (data.distance == i) {
+                            distance.textContent = array[i - 1];
+                        }
+                    }
+
+                    // WISHLIST BUTTON
+                    wishlist.textContent = data.wishlist ? "❤️" : "🤍";
+
+                    wishlist.addEventListener('click', async function () {
+                        try {
+                            const dateRef = db.collection('dates').doc(doc.id);
+
+                            await db.runTransaction(async function (transaction) {
+                                const latestDoc = await transaction.get(dateRef);
+
+                                if (!latestDoc.exists) return;
+
+                                const currentWishlist =
+                                    latestDoc.data().wishlist === true;
+
+                                transaction.update(dateRef, {
+                                    wishlist: !currentWishlist
+                                });
+                            });
+
+                        } catch (error) {
+                            console.error("Error updating wishlist:", error);
+                            alert("Could not update wishlist.");
+                        }
+                    });
+
+                    // COMPLETED BUTTON
+                    complete.textContent = data.completed ? "✅" : "⬜";
+
+                    complete.addEventListener('click', async function () {
+                        try {
+                            const dateRef = db.collection('dates').doc(doc.id);
+
+                            await db.runTransaction(async function (transaction) {
+                                const latestDoc = await transaction.get(dateRef);
+
+                                if (!latestDoc.exists) return;
+
+                                const currentComplete =
+                                    latestDoc.data().completed === true;
+
+                                transaction.update(dateRef, {
+                                    completed: !currentComplete
+                                });
+                            });
+
+                        } catch (error) {
+                            console.error("Error updating completion status:", error);
+                            alert("Could not update completion status.");
+                        }
+                    });
+
+                    // EDIT BUTTON
+                    editBtn.textContent = "✏️";
+
+                    editBtn.addEventListener('click', ()=> {
+                        window.location.href = `editIdea.html?id=${doc.id}`;
+                    })
+
+                    // DELETE BUTTON
+                    delBtn.textContent = "🗑️";
+
+                    delBtn.addEventListener('click', async function () {
+                        if (confirm("Are you sure you want to delete this idea?")) {
+                            try {
+                                await db.collection('dates').doc(doc.id).delete();
+
+                            } catch (error) {
+                                console.error("Error deleting idea:", error);
+                                alert("Could not delete idea.");
+                            }
+                        }
+                    });
+
+                    // CSS CLASSES
+                    newContainer.classList.add('date');
+                    title.classList.add('title');
+                    address.classList.add('address');
+                    description.classList.add('description');
+                    cost.classList.add('cost');
+                    spoons.classList.add('spoons');
+                    distance.classList.add('distance');
+                    wishlist.classList.add('wishlist');
+                    complete.classList.add('complete');
+                    editBtn.classList.add('editBtn');
+                    delBtn.classList.add('delBtn');
+
+                    // APPEND ELEMENTS
+                    newContainer.append(title);
+                    newContainer.append(address);
+                    newContainer.append(description);
+                    newContainer.append(facets);
+
+                    facets.append(cost);
+                    facets.append(spoons);
+                    facets.append(distance);
+
+                    newContainer.append(wishlist);
+                    newContainer.append(complete);
+                    newContainer.append(editBtn);
+                    newContainer.append(delBtn);
+
+                    // FIND THE OLD CARD
+                    const oldCard = cards.get(doc.id);
+
+                    // REMOVE OLD CARD BEFORE MOVING IT
+                    if (oldCard) {
+                        oldCard.remove();
+                    }
+
+                    // APPEND TO THE CORRECT CONTAINER
+                    if (data.completed === true) {
+                        done.append(newContainer);
+
+                    } else if (data.wishlist === true) {
+                        wl.append(newContainer);
+
+                    } else {
+                        all.append(newContainer);
+                    }
+
+                    // SAVE THE NEW CARD
+                    cards.set(doc.id, newContainer);
+
+                });
+
+            }, error => {
+                console.error("Firebase error:", error);
+                alert("Could not retrieve your data.");
+            });
+
+        };
+
+
+
+
+        let unsubscribeDates = null;
+
+        auth.onAuthStateChanged(async function (user) {
+
+            if (!user) {
+                if (unsubscribeDates) {
+                    unsubscribeDates();
+                    unsubscribeDates = null;
+                }
+
+                window.location.href = "login.html";
+                return;
+            }
+
+            const userDoc = await db.collection("users").doc(user.uid).get();
+
+            if (!userDoc.exists) {
+                await auth.signOut();
+                window.location.href = "login.html";
+                return;
+            }
+
+            const role = userDoc.data().role;
+
+            canEdit = role === "editor";
+
+            plusContainer.style.display = canEdit ? "flex" : "none";
+
+            if (unsubscribeDates) {
+                unsubscribeDates();
+            }
+
+            unsubscribeDates = loadDates();
+
+        });
+
+
+
+
+
+    </script>
 </body>
 
 </html>

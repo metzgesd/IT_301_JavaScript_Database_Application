@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Editor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/newIdea.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@300..700&family=Lexend:wght@100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+
+        <div id="bckContainer">
+            <a id="back" href="index.html">&lt;</a>
+        </div>
+        <h1>Update Your Date Idea Below!</h1>
+    </header>
+
+    <main>
+        <form id="idea">
+            <div class="child">
+                <label id="currTitle" for="title">Idea Name:</label><br>
+                <input id="title"  placeholder="Enter Idea Name Here">
+            </div>
+            <div class="child">
+                <label id="currAddr" for="address">Idea Address:</label><br>
+                <input id="address"  placeholder="Enter Idea Location Here">
+            </div>
+            <div class="child">
+                <label id="currDesc" for="description">Description: </label>
+                <br>
+                <input id="description" placeholder="Enter a Description (Optional)">
+            </div>
+
+            <div class="multi">
+                <label id="currCost" for="cost">Cost:</label>
+                <select id="cost" >
+                    <option value="1">💲</option>
+                    <option value="2">💲💲</option>
+                    <option value="3">💲💲💲</option>
+                    <option value="4">💲💲💲💲</option>
+                </select>
+            </div>
+            <div class="multi">
+                <label id="currSpoon" for="spoons">Spoons:</label>
+                <select id="spoons" >
+                    <option value="1">🥄</option>
+                    <option value="2">🥄🥄</option>
+                    <option value="3">🥄🥄🥄</option>
+                </select>
+            </div>
+            <div class="multi">
+                <label id="currDist" for="distance">Distance: </label>
+                <select id="distance" >
+                    <option value="1">Local</option>
+                    <option value="2">Day</option>
+                    <option value="3">Overnight</option>
+                </select>
+            </div>
+
+            <button type="button" id="submit">Submit!</button>
+        </form>
+        <p id="result"></p>
+    </main>
+
+    <footer>
+
+    </footer>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyB3kD_3OM0CS0r2Dkkd2FjaTK2ncLNamsA",
+            authDomain: "javascriptproject-a9d64.firebaseapp.com",
+            projectId: "javascriptproject-a9d64",
+            storageBucket: "javascriptproject-a9d64.firebasestorage.app",
+            messagingSenderId: "87286383921",
+            appId: "1:87286383921:web:443534c5ea5bbeddd45c10"
+        };
+
+        // Connect to Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        // Connect to Firestore
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        const title = document.getElementById('title');
+        const address = document.getElementById('address');
+        const description = document.getElementById('description');
+        const cost = document.getElementById('cost');
+        const spoons = document.getElementById('spoons');
+        const distance = document.getElementById('distance');
+
+        const currTitle = document.getElementById('currTitle');
+        const currAddr = document.getElementById('currAddr');
+        const currDesc = document.getElementById('currDesc');
+        const currCost = document.getElementById('currCost');
+        const currSpoon = document.getElementById('currSpoon');
+        const currDist = document.getElementById('currDist');
+
+        const submit = document.getElementById('submit');
+        const idea = document.getElementById('idea');
+        const result = document.getElementById('result');
+
+        
+const params = new URLSearchParams(window.location.search);
+const ideaId = params.get('id');
+
+if (!ideaId) {
+    alert("No idea selected!");
+    window.location.href = "index.html";
+} else {
+
+    const dateRef = db.collection('dates').doc(ideaId);
+
+    // Make sure the user is signed in and has editor permissions
+    auth.onAuthStateChanged(async user => {
+        try {
+            if (!user) {
+                alert("You must be logged in to edit an idea.");
+                window.location.href = "index.html";
+                return;
+            }
+
+            const userDoc = await db.collection('users').doc(user.uid).get();
+
+            if (!userDoc.exists || userDoc.data().role !== "editor") {
+                alert("You don't have permission to edit ideas.");
+                window.location.href = "index.html";
+                return;
+            }
+
+            // Load the existing idea
+            const doc = await dateRef.get();
+
+            if (!doc.exists) {
+                alert("Idea not found!");
+                window.location.href = "index.html";
+                return;
+            }
+
+            const data = doc.data();
+
+            // Put existing information into the form
+            title.value = data.title || "";
+            address.value = data.address || "";
+            description.value = data.description || "";
+            cost.value = String(data.cost || 1);
+            spoons.value = String(data.spoons || 1);
+            distance.value = String(data.distance || 1);
+
+            // Display current information above the inputs
+            currTitle.textContent = `Current Title: ${data.title || ""}`;
+            currAddr.textContent = `Current Address: ${data.address || ""}`;
+            currDesc.textContent = `Current Description: ${data.description || "None"}`;
+            currCost.textContent = `Current Cost: ${'💲'.repeat(Number(data.cost) || 1)}`;
+            currSpoon.textContent = `Current Spoons: ${'🥄'.repeat(Number(data.spoons) || 1)}`;
+
+            const distanceNames = ["Local", "Day", "Overnight"];
+            currDist.textContent =
+                `Current Distance: ${distanceNames[(Number(data.distance) || 1) - 1] || "Local"}`;
+
+            // Update the existing idea when Submit is clicked
+            submit.addEventListener('click', async function () {
+
+                if (!title.value.trim() || !address.value.trim()) {
+                    alert("Please enter an idea name and address.");
+                    return;
+                }
+
+                submit.disabled = true;
+
+                try {
+                    await dateRef.update({
+                        title: title.value.trim(),
+                        address: address.value.trim(),
+                        description: description.value.trim(),
+                        cost: Number(cost.value),
+                        spoons: Number(spoons.value),
+                        distance: Number(distance.value)
+                    });
+
+                    result.textContent = "Date idea successfully updated!";
+                    alert("Date idea successfully updated!");
+
+                    window.location.href = "index.html";
+
+                } catch (error) {
+                    console.error("Error updating idea:", error);
+                    alert("Could not update your idea.");
+                    submit.disabled = false;
+                }
+            });
+
+        } catch (error) {
+            console.error("Error loading idea:", error);
+            alert("Could not load this idea.");
+        }
+    });
+}
+
+
+
+    </script>
+
+</body>
+
+</html>
