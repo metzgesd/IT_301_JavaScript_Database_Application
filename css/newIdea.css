@@ -9,6 +9,7 @@
     width: 60px;
     height: 60px;
     transition: box-shadow 275ms;
+    flex-shrink: 0;
 }
 
 #bckContainer:hover{
@@ -17,7 +18,9 @@
 }
 
 #back {
-    display: inline-block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-decoration: none;
     font-size: 50px;
     text-align: center;
@@ -78,4 +81,19 @@ select {
 
 select {
     margin-left: 5px;
+}
+
+@media (max-width:767px){
+    #bckContainer{
+        position:relative;
+        transform: translateY(60%);
+        margin: 10px 10px;
+    }
+    header h1{
+        margin-left: 0px;
+        margin-right: 10px;
+    }
+    .child input{
+        width:90%;
+    }
 }
