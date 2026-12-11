@@ -31,7 +31,7 @@
                 <input id="title" required="yes" placeholder="Enter Idea Name Here">
             </div>
             <div class="child">
-                <label for="address">Idea Location:</label><br>
+                <label for="address">Idea Address:</label><br>
                 <input id="address" required="yes" placeholder="Enter Idea Location Here">
             </div>
             <div class="child">
@@ -103,6 +103,8 @@
         const distance = document.getElementById('distance');
 
         const submit = document.getElementById('submit');
+        const idea = document.getElementById('idea');
+        const result = document.getElementById('result');
 
         submit.addEventListener('click', async function (event) {
             try {
@@ -113,7 +115,9 @@
                         description: description.value,
                         cost: cost.value,
                         spoons: spoons.value,
-                        distance: distance.value
+                        distance: distance.value,
+                        wishlist: false,
+                        completed: false
                     });
                 }
                 else {
@@ -122,9 +126,13 @@
                         address: address.value,
                         cost: cost.value,
                         spoons: spoons.value,
-                        distance: distance.value
+                        distance: distance.value,
+                        wishlist: false,
+                        completed: false
                     });
                 }
+                idea.reset();
+                alert("Date successfully uploaded!")
             } catch (error) {
                 console.log(description.length)
                 console.error("Firebase error:", error);

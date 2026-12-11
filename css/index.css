@@ -16,6 +16,10 @@
 }
 }
 
+main{
+    margin-bottom: 60px;
+}
+
 #add {
     display: flex;
     justify-content: center;
@@ -30,5 +34,44 @@
     padding: 0;
     margin: 0;
     margin-bottom: 13px;
+}
+
+.mango{
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+body > main > h2{
+    border-bottom:solid 5px#527829;
+    margin-right: 35px;
+}
+
+.date{
+    border:solid 5px #527829;
+    border-radius: 15px;
+    background: #d3dc68;
+    margin:0px 10px 10px;
+    padding:0px 20px 10px 20px;
+    max-width:200px;
+    transition:box-shadow 200ms, transform 200ms ease;
+    white-space: normal;
+    overflow-wrap: break-word;
+    &:hover{
+        box-shadow: 0px 10px 20px#354e1b;
+        transform: translateY(-8px);
+
+    }
+
+}
+
+.date button{
+    background: transparent;
+    border:solid 1px #354e1b;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: box-shadow 200ms;
+    &:hover{
+        box-shadow: 0px 0px 2px 2px #354e1b;
+    }
 }
 
